@@ -26,14 +26,14 @@ The output format is platform-dependent and might, for example, even differ betw
 
 Localizing date and time based only on a [BCP 47 language tag](https://www.techonthenet.com/js/language_tags.php) (for example, using [`react-native-localize`](https://github.com/zoontek/react-native-localize)) does not yield results as expected on native platforms. This is because the language tag is based on language and region settings, but iOS and Android both provide additional settings to control date and time formatting beyond language and region.
 
-> For example, on my iPhone with my personal settings, the language tag that an app will receive is `en-US`. Using this tag with [`Intl.DateTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) yields the date format `MM/DD/YYYY`:
->
-> ```js
-> Intl.DateTimeFormat('en-US').format(new Date());
-> // '11/20/2024'
-> ```
->
-> But with my settings (`General > Language & Region > Date Format` on iOS 18), as a user, I would expect the date to be formatted as `DD/MM/YYYY` and thus be `20/11/2024`.
+For example, on my iPhone with my personal settings, the language tag that an app will receive is `en-US`. Using this tag with [`Intl.DateTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) yields the date format `MM/DD/YYYY`:
+
+```js
+Intl.DateTimeFormat('en-US').format(new Date());
+// '11/20/2024'
+```
+
+But with my settings (`General > Language & Region > Date Format` on iOS 27), as a user, I would expect the date to be formatted as `DD/MM/YYYY` and thus be `20/11/2024`.
 
 This library solves this issue by providing an API for native platform date to localized string formatters.
 
