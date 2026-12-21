@@ -26,6 +26,10 @@ apply from: '../nitrogen/generated/android/localizedate+autolinking.gradle'
 
 apply plugin: "com.facebook.react"
 
+react {
+  jsRootDir = file("../src")
+}
+
 android {
   namespace "com.margelo.nitro.localizedate"
 
